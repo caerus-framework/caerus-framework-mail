@@ -286,8 +286,10 @@ still required.
 Default base URL is `https://goapi.unisender.ru/en/transactional/api/v1`.
 Override `base_url` for the go1/go2 datacenter your account is on. Auth is
 the `X-API-KEY` header. `skip_unsubscribe` defaults **on** (value 1) so
-transactional mail does not get a campaign unsubscribe footer; set
-`skip_unsubscribe: false` only if Unisender support enabled that for you.
+transactional mail does not get a campaign unsubscribe footer. That requires
+the Unisender account flag `allow_skip_unsubscribe`; without it the API
+returns HTTP 400 code 1588. Set `skip_unsubscribe: false` until support
+enables the flag (footer may then appear on transactional mail).
 
 When `custom_backend_id` is set, each send includes it under
 `message.options.custom_backend_id` (Unisender Go only; omitted when unset).
